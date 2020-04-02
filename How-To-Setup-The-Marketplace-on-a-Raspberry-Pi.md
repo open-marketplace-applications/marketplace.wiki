@@ -113,13 +113,13 @@ sudo apt install git
 Clone and run the example code
 
 ```bash
-git clone https://github.com/huhn511/iota-payment-raspberry-example
-cd iota-payment-raspberry-example
+git clone https://github.com/open-marketplace-applications/marketplace
+cd marketplace
 npm install
 ```
 
 Create a new file called `.env`, take care of the leading dot! Add a new seed like in this example:
 Please don't use an online seed generator to create a seed!
 ```bash
-SEED='REPLACE-THIS-WITH-YOUR-SEED'
+seed='REPLACE-THIS-WITH-YOUR-SEED'
 ```
