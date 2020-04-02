@@ -36,20 +36,20 @@ network={
 Tip: If you intend to use the tool in different places you can easily setup multiple wifi configurations right now. By doing so you won't need to plug out the Pi's SD card when you change your location. If you want to do that just add the following code:
 
 ```bash
-$ ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
-$ update_config=1
-$
-$ network={
-$     ssid="SCHOOL_NETWORK_NAME"
-$     psk="SCHOOL_PASSWORD"
-$     id_str="school"
-$ }
-$ 
-$ network={
-$     ssid="HOME_NETWORK_NAME"
-$     psk="HOME_PASSWORD"
-$     id_str="home"
-$ }
+ ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
+ update_config=1
+
+ network={
+     ssid="SCHOOL_NETWORK_NAME"
+     psk="SCHOOL_PASSWORD"
+     id_str="school"
+ }
+ 
+ network={
+     ssid="HOME_NETWORK_NAME"
+     psk="HOME_PASSWORD"
+     id_str="home"
+ }
 ```
 
 You can add as many networks as you want here by adding more network object.
