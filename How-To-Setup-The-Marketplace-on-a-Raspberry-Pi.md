@@ -121,13 +121,36 @@ sudo apt install git
 Clone and run the example code
 
 ```bash
-git clone https://github.com/open-marketplace-applications/marketplace
-cd marketplace
+git clone https://github.com/open-marketplace-applications/marketplace-backend
+cd marketplace-backend
 npm install
 ```
 
 Create a new file called `.env`, take care of the leading dot! Add a new seed like in this example:
 Please don't use an online seed generator to create a seed!
+
 ```bash
 seed='REPLACE-THIS-WITH-YOUR-SEED'
+socketOrigins=http://localhost:* http://127.0.0.1:*
+```
+
+
+Create a system service to run it on server start
+```bash
+$ sudo nano /etc/systemd/system/marketplace-backend.service
+```
+
+Add the following content
+```bash
+[Unit]
+Description=Marketplace Backend Service
+After=network.target
+[Service]
+WorkingDirectory=/home/pi/marketplace-backend
+ExecStart=/usr/bin/npm start
+Restart=on-failure
+User=pi
+Environment=PORT=3000
+[Install]
+WantedBy=multi-user.target
 ```
