@@ -154,3 +154,15 @@ Environment=PORT=3000
 [Install]
 WantedBy=multi-user.target
 ```
+
+Add and start the service.
+
+```bash
+$ sudo systemctl enable marketplace-backend.service
+$ sudo systemctl start marketplace-backend.service
+```
+
+That’s how you can see the logs:
+```bash
+$ journalctl -u marketplace-backend
+```
