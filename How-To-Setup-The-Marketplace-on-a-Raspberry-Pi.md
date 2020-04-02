@@ -118,7 +118,9 @@ After the last command, you should see your node version.
 ```bash
 sudo apt install git
 ```
-Clone and run the example code
+
+## setup marketplace backend
+Clone and run the marketplace backend
 
 ```bash
 git clone https://github.com/open-marketplace-applications/marketplace-backend
@@ -166,3 +168,66 @@ That’s how you can see the logs:
 ```bash
 $ journalctl -u marketplace-backend
 ```
+
+Exit with CTRL+C and leave the backend directory.
+```bash
+$ cd ..
+```
+
+## setup marketplace frontend
+Clone and run the marketplace frontend application
+
+```bash
+git clone https://github.com/open-marketplace-applications/marketplace
+cd marketplace
+npm install
+npm build
+```
+
+Create a new file called `.env`, take care of the leading dot! Add a the following entrie seed like in this example. Replace the Example values with your local community
+Please don't use an online seed generator to create a seed!
+
+```bash
+BASE_URL=http://localhost:3000
+CITY_URL=http://localhost:5000
+CITY_TITLE="Open Marketplace"
+CITY_DESCRIPTION="Online Shopping, News, Donations and more."
+CITY_LATITUDE=46.711456
+CITY_LONGITUDE=10.951586
+CITY_HERO_IMGAE_URL="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Bozen_seen_from_east.jpg/1920px-Bozen_seen_from_east.jpg"
+MVM=9
+```
+
+Create a system service to run it on server start
+```bash
+$ sudo nano /etc/systemd/system/marketplace.service
+```
+
+Add the following content
+```bash
+[Unit]
+Description=Marketplace Frontend Service
+After=network.target
+[Service]
+WorkingDirectory=/home/pi/marketplace
+ExecStart=/usr/bin/npm start
+Restart=on-failure
+User=pi
+Environment=PORT=3000
+[Install]
+WantedBy=multi-user.target
+```
+
+Add and start the service.
+
+```bash
+$ sudo systemctl enable marketplace.service
+$ sudo systemctl start marketplace.service
+```
+
+That’s how you can see the logs:
+```bash
+$ journalctl -u marketplace
+```
+
+Exit with CTRL+C and leave the backend directory.
