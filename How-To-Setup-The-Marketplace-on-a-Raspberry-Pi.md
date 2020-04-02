@@ -58,6 +58,22 @@ Now we are ready to connect via SSH to the Pi.
 
 ## Step 3 - Connect via SSH
 
+We want to open a WIFI with the Raspberry, so we connect vie normal LAN to the Raspberry for configuration.
+
+Checks the Raspberry Pi IP in your Router, or try to connect with the hostname "raspberrypi".
+
+```bash
+$ ssh pi@raspberrypi
+```
+
+Now you have to enter the default password "raspberry" and you're in!
+
+For security reasons, let's change the default password of the user "pi. Input this command:
+
+```bash
+$ passwd
+```
+
 To connect to the Pi via SSH you can execute the following command:
 
 ```bash
@@ -78,14 +94,6 @@ Now, open a new tab and you are ready to connect to the pi by executing:
 
 ```bash
 $ marketplace
-```
-
-Now you have to enter the default password "raspberry" and you're in!
-
-For security reasons, let's change the default password of the user "pi. Input this command:
-
-```bash
-$ passwd
 ```
 
 Now you need to type in the current password again (raspberry) and then your new password and the confirmation.
