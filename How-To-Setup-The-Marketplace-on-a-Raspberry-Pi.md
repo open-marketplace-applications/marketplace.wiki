@@ -3,7 +3,7 @@ Having the case prepared we need to get started with the basic setup of our Rasp
 ## Step 1 - Install Raspbian
 
 First, we want to install Raspbian - we recommend installing Raspbian with desktop
- ([Download latest version here](https://downloads.raspberrypi.org/raspbian_latest)). To do that plug the Pi's SD card in your computer and flash the Raspian Stretch Lite on it. Tip: To do that you can use Etcher.
+ ([Download latest version here](https://downloads.raspberrypi.org/raspbian_latest)). To do that plug the Pi's SD card in your computer and flash the Raspian Stretch Lite on it. Tip: To do that you can use [Etcher](https://www.balena.io/etcher/).
 
 ## Step 2 - Configure headless WiFi
 
